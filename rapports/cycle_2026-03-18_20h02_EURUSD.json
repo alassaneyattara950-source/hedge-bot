@@ -1,0 +1,29 @@
+{
+    "cycle_id": "2026/03/18_20:02",
+    "etat_final": "CLOSED",
+    "raison_cloture": "TP_OU_SL_ATTEINT",
+    "heure_precheck": "20:02:01",
+    "heure_go": "20:02:01",
+    "heure_cloture": "20:02:02",
+    "prix_reference_go": 1.14777,
+    "tp_cible": 1.15077,
+    "sl_cible": 1.14477,
+    "mode_desym": "SYM",
+    "comptes": {
+        "A1": {
+            "statut": "FAILED",
+            "erreur": "Ordre refusé : 10027 — AutoTrading disabled by client"
+        },
+        "B1": {
+            "statut": "FAILED",
+            "erreur": "Ordre refusé : 10027 — AutoTrading disabled by client"
+        }
+    },
+    "buffer_pct_avant_cycle": 0,
+    "buffer_pct_apres_cycle": 0,
+    "pire_compte_a": "A1",
+    "pire_compte_b": "B1",
+    "mode_desym_prochain_cycle": "SYM",
+    "news_detectees_pendant_cycle": [],
+    "anomalies": []
+}

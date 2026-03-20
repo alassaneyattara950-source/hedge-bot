@@ -1,0 +1,61 @@
+{
+    "cycle_id": "2026/03/19_01:37",
+    "etat_final": "CLOSED",
+    "raison_cloture": "TP_OU_SL_ATTEINT",
+    "heure_precheck": "01:37:18",
+    "heure_go": "01:37:19",
+    "heure_cloture": "01:44:48",
+    "prix_reference_go": 1.14688,
+    "tp_cible": 1.14708,
+    "sl_cible": 1.14668,
+    "mode_desym": "SYM",
+    "comptes": {
+        "A2": {
+            "id": "A2",
+            "commande": "GO",
+            "statut": "FILLED",
+            "ticket": 55805193669,
+            "prix_entree": 1.14689,
+            "lot_reel": 28.99,
+            "tp_reel": 1.14708,
+            "sl_reel": 1.14668
+        },
+        "A1": {
+            "id": "A1",
+            "commande": "GO",
+            "statut": "FILLED",
+            "ticket": 151804977488,
+            "prix_entree": 1.14689,
+            "lot_reel": 28.99,
+            "tp_reel": 1.14708,
+            "sl_reel": 1.14668
+        },
+        "B1": {
+            "id": "B1",
+            "commande": "GO",
+            "statut": "FILLED",
+            "ticket": 7780393685,
+            "prix_entree": 1.14687,
+            "lot_reel": 28.99,
+            "tp_reel": 1.14668,
+            "sl_reel": 1.14708
+        },
+        "B2": {
+            "id": "B2",
+            "commande": "GO",
+            "statut": "FILLED",
+            "ticket": 7780393686,
+            "prix_entree": 1.14687,
+            "lot_reel": 28.99,
+            "tp_reel": 1.14668,
+            "sl_reel": 1.14708
+        }
+    },
+    "buffer_pct_avant_cycle": 0,
+    "buffer_pct_apres_cycle": 0,
+    "pire_compte_a": "—",
+    "pire_compte_b": "—",
+    "mode_desym_prochain_cycle": "SYM",
+    "news_detectees_pendant_cycle": [],
+    "anomalies": []
+}

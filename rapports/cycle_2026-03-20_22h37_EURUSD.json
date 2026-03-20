@@ -1,0 +1,22 @@
+{
+    "cycle_id": "2026/03/20_22:37",
+    "etat_final": "ABORTED",
+    "raison_cloture": "PRECHECK_FAILED",
+    "heure_precheck": "22:37:10",
+    "heure_go": "—",
+    "heure_cloture": "22:37:25",
+    "prix_reference_go": 0,
+    "tp_cible": 0,
+    "sl_cible": 0,
+    "mode_desym": "1:1.5",
+    "comptes": {},
+    "buffer_pct_avant_cycle": 0,
+    "buffer_pct_apres_cycle": 0,
+    "pire_compte_a": "—",
+    "pire_compte_b": "—",
+    "mode_desym_prochain_cycle": "1:1.5",
+    "news_detectees_pendant_cycle": [],
+    "anomalies": [
+        "PRECHECK_FAILED"
+    ]
+}

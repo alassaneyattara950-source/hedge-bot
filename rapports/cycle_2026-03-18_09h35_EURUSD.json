@@ -1,0 +1,43 @@
+{
+    "cycle_id": "2026/03/18_09:35",
+    "etat_final": "CLOSED",
+    "raison_cloture": "TP_ATTEINT",
+    "heure_precheck": "09:30:00",
+    "heure_go": "09:35:00",
+    "heure_cloture": "09:45:00",
+    "prix_reference_go": 1.15241,
+    "tp_cible": 1.15513,
+    "sl_cible": 1.14913,
+    "mode_desym": "SYM",
+    "comptes": {
+        "A1": {
+            "statut": "FILLED",
+            "spread_go": 0.2,
+            "lot_demande": 0.01,
+            "lot_reel": 0.01,
+            "prix_entree": 1.15241,
+            "tp_reel": 1.15513,
+            "sl_reel": 1.14913,
+            "ecart_tp": 0.0,
+            "ecart_sl": 0.0
+        },
+        "B1": {
+            "statut": "FILLED",
+            "spread_go": 0.2,
+            "lot_demande": 0.01,
+            "lot_reel": 0.01,
+            "prix_entree": 1.15239,
+            "tp_reel": 1.14913,
+            "sl_reel": 1.15513,
+            "ecart_tp": 0.0,
+            "ecart_sl": 0.0
+        }
+    },
+    "buffer_pct_avant_cycle": 0.0,
+    "buffer_pct_apres_cycle": 0.58,
+    "pire_compte_a": "A1",
+    "pire_compte_b": "B1",
+    "mode_desym_prochain_cycle": "SYM",
+    "news_detectees_pendant_cycle": [],
+    "anomalies": []
+}

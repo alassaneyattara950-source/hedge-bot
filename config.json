@@ -1,0 +1,73 @@
+{
+    "risque_pct": 0.0058,
+    "lectures_go": 3,
+    "intervalle": 0.1,
+    "heure_limite": "22:00",
+    "balance_initiale": 100000.0,
+    "telegram_token": "8769403122:AAHrsWRjjkgJt0NgVvAo59dG14dBIkpVwx0",
+    "telegram_chat_id": "6341872343",
+    "setup_mode": "1:1.5",
+    "recover_enabled": true,
+
+    "forex": {
+        "symbole": "EURUSD",
+        "pip_size": 0.0001,
+        "spread_max": 2.0,
+        "tp_sl_pips_min": 10,
+        "tp_sl_pips_max": 20,
+        "heure_entree_min": "01:00",
+        "heure_entree_max": "15:00"
+    },
+
+    "crypto": {
+        "symbole": "ETH",
+        "pip_size": 0.01,
+        "spread_max": 0.05,
+        "tp_sl_pips_min": 10,
+        "tp_sl_pips_max": 20,
+        "heure_entree_min": "01:00",
+        "heure_entree_max": "23:59"
+    },
+
+    "comptes": [
+        {
+            "id": "A1",
+            "groupe": "A",
+            "direction": "BUY",
+            "login": 10010139919,
+            "password": "L-OoHaE4",
+            "serveur": "MetaQuotes-Demo",
+            "chemin": "C:\\mt5\\A1\\terminal64.exe"
+        },
+        {
+            "id": "A2",
+            "groupe": "A",
+            "direction": "BUY",
+            "login": 5048069356,
+            "password": "I-UkT4Ts",
+            "serveur": "MetaQuotes-Demo",
+            "chemin": "C:\\mt5\\A2\\terminal64.exe"
+        },
+        {
+            "id": "B1",
+            "groupe": "B",
+            "direction": "SELL",
+            "login": 104582381,
+            "password": "QbOqH-D6",
+            "serveur": "MetaQuotes-Demo",
+            "chemin": "C:\\mt5\\B1\\terminal64.exe"
+        },
+        {
+            "id": "B2",
+            "groupe": "B",
+            "direction": "SELL",
+            "login": 104582408,
+            "password": "Sm!zWcP0",
+            "serveur": "MetaQuotes-Demo",
+            "chemin": "C:\\mt5\\B2\\terminal64.exe"
+        }
+    ],
+
+    "myfxbook_email": "alassane.yattara950@gmail.com",
+    "myfxbook_password": "@Y7jtmtrop2ouf!"
+}
