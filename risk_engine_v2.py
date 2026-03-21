@@ -46,20 +46,20 @@ def calculer_niveaux_recover(direction_perdant, prix_entree_gagnant, pips, setup
         sl_recover = round(prix_entree_gagnant - tp_distance_gagnant, 5)
     return direction_recover, tp_recover, sl_recover
 
-def calculer_lot(balance, pips, setup_mode, pip_size=0.0001):
+def calculer_lot(balance, pips, setup_mode, pip_size=0.0001, volume_min=0.01, volume_step=0.01):
     mode = MODES.get(setup_mode, MODES["SYM"])
     ratio = mode["ratio_tp_sl"]
     risque_montant = balance * (RISQUE_BASE / ratio)
     lot_brut = risque_montant / (pips * pip_size * 100000)
-    lot = round(round(lot_brut / 0.01) * 0.01, 2)
-    return max(lot, 0.01)
+    lot = round(round(lot_brut / volume_step) * volume_step, 10)
+    return float(max(lot, volume_min))
 
-def calculer_lot_recover(balance, setup_mode, pips, pip_size=0.0001):
+def calculer_lot_recover(balance, setup_mode, pips, pip_size=0.0001, volume_min=0.01, volume_step=0.01):
     mode = MODES.get(setup_mode, MODES["SYM"])
     risque_recover = mode["risque_recover"]
     if risque_recover == 0:
-        return 0.01
+        return float(volume_min)
     risque_montant = balance * risque_recover
     lot_brut = risque_montant / (pips * pip_size * 100000)
-    lot = round(round(lot_brut / 0.01) * 0.01, 2)
-    return max(lot, 0.01)
+    lot = round(round(lot_brut / volume_step) * volume_step, 10)
+    return float(max(lot, volume_min))

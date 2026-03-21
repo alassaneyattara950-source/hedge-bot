@@ -1,0 +1,68 @@
+{
+    "cycle_id": "2026/03/21_00:29",
+    "etat_final": "CLOSED",
+    "raison_cloture": "TP_OU_SL_ATTEINT",
+    "heure_precheck": "00:29:17",
+    "heure_go": "00:29:20",
+    "heure_cloture": "00:29:21",
+    "prix_reference_go": 20.365,
+    "tp_cible": 20.635,
+    "sl_cible": 20.185,
+    "mode_desym": "1:1.5",
+    "comptes": {
+        "A2": {
+            "id": "A2",
+            "commande": "GO",
+            "statut": "FAILED",
+            "erreur": "Erreur envoi : (-2, 'Invalid \"volume\" argument')"
+        },
+        "A1": {
+            "id": "A1",
+            "commande": "GO",
+            "statut": "FAILED",
+            "erreur": "Erreur envoi : (-2, 'Invalid \"volume\" argument')"
+        },
+        "B2": {
+            "id": "B2",
+            "commande": "GO",
+            "statut": "FAILED",
+            "erreur": "Erreur envoi : (-2, 'Invalid \"volume\" argument')"
+        },
+        "B1": {
+            "id": "B1",
+            "commande": "GO",
+            "statut": "FAILED",
+            "erreur": "Erreur envoi : (-2, 'Invalid \"volume\" argument')"
+        }
+    },
+    "buffer_pct_avant_cycle": 0,
+    "buffer_pct_apres_cycle": 0,
+    "pire_compte_a": "—",
+    "pire_compte_b": "—",
+    "mode_desym_prochain_cycle": "1:1.5",
+    "news_detectees_pendant_cycle": [],
+    "anomalies": [
+        {
+            "cycle_id": "2026/03/21_00:29",
+            "setup_mode": "1:1.5",
+            "pips": 18,
+            "state": "CLOSED",
+            "result": "WIN_CLEAN",
+            "jambe_gagnante": null,
+            "jambe_perdante": null,
+            "jambe_buy": {
+                "prix_entree": null,
+                "tp": 20.635,
+                "sl": 20.185,
+                "lot": 1
+            },
+            "jambe_sell": {
+                "prix_entree": null,
+                "tp": 20.095,
+                "sl": 20.545,
+                "lot": 1
+            },
+            "recover": null
+        }
+    ]
+}

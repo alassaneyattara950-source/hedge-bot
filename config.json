@@ -20,13 +20,16 @@
     },
 
     "crypto": {
-        "symbole": "ETH",
+        "symbole": "ETHUSD",
         "pip_size": 0.01,
-        "spread_max": 0.05,
-        "tp_sl_pips_min": 10,
-        "tp_sl_pips_max": 20,
+        "spread_max": 30.0,
+        "tp_sl_pips_min": 3000,
+        "tp_sl_pips_max": 5000,
         "heure_entree_min": "01:00",
-        "heure_entree_max": "23:59"
+        "heure_entree_max": "15:00",
+        "volume_min": 0.01,
+        "volume_step": 0.01,
+        "recover_enabled": false
     },
 
     "comptes": [
@@ -34,36 +37,36 @@
             "id": "A1",
             "groupe": "A",
             "direction": "BUY",
-            "login": 10010139919,
-            "password": "L-OoHaE4",
-            "serveur": "MetaQuotes-Demo",
+            "login": 302160,
+            "password": "@Y7jtmtrop2ouf!",
+            "serveur": "FusionMarkets-Demo",
             "chemin": "C:\\mt5\\A1\\terminal64.exe"
         },
         {
             "id": "A2",
             "groupe": "A",
             "direction": "BUY",
-            "login": 5048069356,
-            "password": "I-UkT4Ts",
-            "serveur": "MetaQuotes-Demo",
+            "login": 302161,
+            "password": "@Y7jtmtrop2ouf!",
+            "serveur": "FusionMarkets-Demo",
             "chemin": "C:\\mt5\\A2\\terminal64.exe"
         },
         {
             "id": "B1",
             "groupe": "B",
             "direction": "SELL",
-            "login": 104582381,
-            "password": "QbOqH-D6",
-            "serveur": "MetaQuotes-Demo",
+            "login": 302163,
+            "password": "@Y7jtmtrop2ouf!",
+            "serveur": "FusionMarkets-Demo",
             "chemin": "C:\\mt5\\B1\\terminal64.exe"
         },
         {
             "id": "B2",
             "groupe": "B",
             "direction": "SELL",
-            "login": 104582408,
-            "password": "Sm!zWcP0",
-            "serveur": "MetaQuotes-Demo",
+            "login": 302164,
+            "password": "@Y7jtmtrop2ouf!",
+            "serveur": "FusionMarkets-Demo",
             "chemin": "C:\\mt5\\B2\\terminal64.exe"
         }
     ],

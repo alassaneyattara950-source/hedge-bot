@@ -1,0 +1,68 @@
+{
+    "cycle_id": "2026/03/21_03:21",
+    "etat_final": "CLOSED",
+    "raison_cloture": "TP_OU_SL_ATTEINT",
+    "heure_precheck": "03:21:36",
+    "heure_go": "03:21:38",
+    "heure_cloture": "03:21:40",
+    "prix_reference_go": 20.365,
+    "tp_cible": 28.12,
+    "sl_cible": 15.195,
+    "mode_desym": "1:1.5",
+    "comptes": {
+        "B1": {
+            "id": "B1",
+            "commande": "GO",
+            "statut": "FAILED",
+            "erreur": "Ordre refusé : 10018 — Market closed"
+        },
+        "A1": {
+            "id": "A1",
+            "commande": "GO",
+            "statut": "FAILED",
+            "erreur": "Ordre refusé : 10018 — Market closed"
+        },
+        "B2": {
+            "id": "B2",
+            "commande": "GO",
+            "statut": "FAILED",
+            "erreur": "Ordre refusé : 10018 — Market closed"
+        },
+        "A2": {
+            "id": "A2",
+            "commande": "GO",
+            "statut": "FAILED",
+            "erreur": "Ordre refusé : 10018 — Market closed"
+        }
+    },
+    "buffer_pct_avant_cycle": 0,
+    "buffer_pct_apres_cycle": 0,
+    "pire_compte_a": "—",
+    "pire_compte_b": "—",
+    "mode_desym_prochain_cycle": "1:1.5",
+    "news_detectees_pendant_cycle": [],
+    "anomalies": [
+        {
+            "cycle_id": "2026/03/21_03:21",
+            "setup_mode": "1:1.5",
+            "pips": 517,
+            "state": "CLOSED",
+            "result": "WIN_CLEAN",
+            "jambe_gagnante": null,
+            "jambe_perdante": null,
+            "jambe_buy": {
+                "prix_entree": null,
+                "tp": 28.12,
+                "sl": 15.195,
+                "lot": 1.0
+            },
+            "jambe_sell": {
+                "prix_entree": null,
+                "tp": 12.61,
+                "sl": 25.535,
+                "lot": 1.0
+            },
+            "recover": null
+        }
+    ]
+}

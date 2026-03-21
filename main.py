@@ -15,9 +15,6 @@ from risk_engine_v2 import (tirer_pips_aleatoire, tirer_heure_aleatoire,
                               calculer_lot, calculer_lot_recover)
 from sequence_state import Sequence, SequenceState, SequenceResult
 
-# ═══════════════════════════════════════
-# CHARGEMENT CONFIG
-# ═══════════════════════════════════════
 with open("config.json", "r") as f:
     CONFIG = json.load(f)
 
@@ -28,11 +25,8 @@ RECOVER_ENABLED = CONFIG["recover_enabled"]
 LECTURES_GO     = CONFIG["lectures_go"]
 INTERVALLE      = CONFIG["intervalle"]
 
-# ═══════════════════════════════════════
-# DÉTECTION MARCHÉ AUTOMATIQUE
-# ═══════════════════════════════════════
 def get_marche_actuel():
-    jour = datetime.now().weekday()  # 0=lundi ... 5=samedi, 6=dimanche
+    jour = datetime.now().weekday()
     if jour >= 5:
         marche = CONFIG["crypto"]
         print("  📅 Weekend → marché CRYPTO")
@@ -41,9 +35,6 @@ def get_marche_actuel():
         print("  📅 Semaine → marché FOREX")
     return marche
 
-# ═══════════════════════════════════════
-# UTILITAIRES
-# ═══════════════════════════════════════
 def heure_actuelle():
     return datetime.now().strftime("%H:%M:%S")
 
@@ -68,21 +59,20 @@ def collecter(queues_res, nb, timeout=10):
                 reponses[id_c] = q.get()
     return reponses
 
-# ═══════════════════════════════════════
-# CYCLE PRINCIPAL
-# ═══════════════════════════════════════
 def run_cycle(queues_cmd, queues_res):
     from news_manager import charger_news, news_dans_fenetre, dans_fenetre_post_news, FENETRE_AVANT
 
-    # Détection automatique marché
-    marche      = get_marche_actuel()
-    symbole     = marche["symbole"]
-    pip_size    = marche["pip_size"]
-    spread_max  = marche["spread_max"]
-    pips_min    = marche["tp_sl_pips_min"]
-    pips_max    = marche["tp_sl_pips_max"]
-    heure_min   = marche["heure_entree_min"]
-    heure_max   = marche["heure_entree_max"]
+    marche       = get_marche_actuel()
+    symbole      = marche["symbole"]
+    pip_size     = marche["pip_size"]
+    spread_max   = marche["spread_max"]
+    pips_min     = marche["tp_sl_pips_min"]
+    pips_max     = marche["tp_sl_pips_max"]
+    heure_min    = marche["heure_entree_min"]
+    heure_max    = marche["heure_entree_max"]
+    volume_min   = marche.get("volume_min", 0.01)
+    volume_step  = marche.get("volume_step", 0.01)
+    recover_actif = RECOVER_ENABLED and marche.get("recover", True)
 
     cycle_id     = datetime.now().strftime("%Y/%m/%d_%H:%M")
     heure_pcheck = heure_actuelle()
@@ -184,7 +174,7 @@ def run_cycle(queues_cmd, queues_res):
 
     tp_buy,  sl_buy  = calculer_niveaux(prix_ref, pips, SETUP_MODE, "BUY",  pip_size)
     tp_sell, sl_sell = calculer_niveaux(prix_ref, pips, SETUP_MODE, "SELL", pip_size)
-    lot = calculer_lot(balance, pips, SETUP_MODE, pip_size)
+    lot = calculer_lot(balance, pips, SETUP_MODE, pip_size, volume_min, volume_step)
 
     print(f"  Prix ref : {prix_ref}")
     print(f"  TP BUY   : {tp_buy} | SL BUY  : {sl_buy}")
@@ -240,7 +230,6 @@ def run_cycle(queues_cmd, queues_res):
         if not rep.get("aligned"):
             notif_misaligned(id_c, "?", "?")
 
-    # Ouvrir la séquence
     prix_buy  = next((rep["prix_entree"] for id_c, rep in comptes_rapport.items()
                      if any(c["id"] == id_c and c["groupe"] == "A" for c in COMPTES)
                      and rep.get("statut") == "FILLED"), None)
@@ -258,7 +247,6 @@ def run_cycle(queues_cmd, queues_res):
     raison_cloture = "EN_COURS"
 
     while True:
-        # ── News ──
         bloque_news, event_news = news_dans_fenetre(NEWS)
         if bloque_news:
             print(f"  ⚠️ NEWS : {event_news['titre']}")
@@ -300,7 +288,6 @@ def run_cycle(queues_cmd, queues_res):
                     sequence.fermer_sequence(SequenceResult.LOSS_FULL)
                     break
 
-        # ── Heure limite ──
         if heure_limite_atteinte():
             print("  ⛔ Heure limite — fermeture forcée")
             notif_fermeture_heure_limite()
@@ -310,7 +297,6 @@ def run_cycle(queues_cmd, queues_res):
             sequence.fermer_sequence(SequenceResult.LOSS_FULL)
             break
 
-        # ── Surveillance positions ──
         envoyer_a_tous(queues_cmd, {"commande": "GET_STATUS", "symbole": symbole, "magic": magic_mt5})
         reponses_status = collecter(queues_res, nb_comptes, timeout=10)
 
@@ -320,7 +306,6 @@ def run_cycle(queues_cmd, queues_res):
                          if any(c["id"] == id_c and c["groupe"] == "B" for c in COMPTES))
         total = positions_A + positions_B
 
-        # ── Détection SL → RECOVER ──
         if sequence.state == SequenceState.OPEN:
             if positions_A == 0 and positions_B > 0:
                 sequence.sl_touche("BUY")
@@ -329,8 +314,7 @@ def run_cycle(queues_cmd, queues_res):
                 sequence.sl_touche("SELL")
                 print("  ⚡ SL groupe B (SELL) — recover BUY")
 
-        # ── Ouverture recover ──
-        if sequence.state == SequenceState.RECOVER_PENDING and RECOVER_ENABLED and not sequence.recover_done:
+        if sequence.state == SequenceState.RECOVER_PENDING and recover_actif and not sequence.recover_done:
             jambe_gagnante_info = sequence.jambe_buy if sequence.jambe_gagnante == "BUY" else sequence.jambe_sell
             prix_entree_gagnant = jambe_gagnante_info["prix_entree"]
 
@@ -342,7 +326,7 @@ def run_cycle(queues_cmd, queues_res):
                 pip_size=pip_size
             )
 
-            lot_recover = calculer_lot_recover(balance, SETUP_MODE, pips, pip_size)
+            lot_recover = calculer_lot_recover(balance, SETUP_MODE, pips, pip_size, volume_min, volume_step)
             _, magic_recover = generer_magic()
 
             comptes_perdants = [c for c in COMPTES if c["groupe"] == ("A" if sequence.jambe_perdante == "BUY" else "B")]
@@ -374,7 +358,6 @@ def run_cycle(queues_cmd, queues_res):
 
             sequence.ouvrir_recover(recover_info)
 
-        # ── Fermeture totale ──
         if total == 0:
             if sequence.state == SequenceState.RECOVER_OPEN:
                 print("  ✅ Recover terminé")
@@ -427,9 +410,6 @@ def run_cycle(queues_cmd, queues_res):
 
     return resultat_buffer
 
-# ═══════════════════════════════════════
-# LANCEMENT
-# ═══════════════════════════════════════
 if __name__ == "__main__":
     queues_cmd = {c["id"]: Queue() for c in COMPTES}
     queues_res = {c["id"]: Queue() for c in COMPTES}
